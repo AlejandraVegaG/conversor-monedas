@@ -26,16 +26,19 @@ public class Principal {
         while(menu_op != 7){
             try {
                 ConversionMonedas conversion = new ConversionMonedas();
-                System.out.println(conversion.getMenu());
-                conversion.getMenu();
+                System.out.println("-----------------------------------------");
                 System.out.println("¡Bienvenido al conversor!");
-                System.out.println("Escribe: ");
+                System.out.println(conversion.getMenu());
+                System.out.println("Escriba su elección: ");
                 menu_op = scanner.nextInt();
                 if(menu_op<7) {
                     conversion.setConversión(menu_op);
-                    //TODO: CAMBIAR PARAQUE INGRESE USUARIO
+
+                    System.out.println(conversion.conversionTitle());
+                    System.out.println("-----------------------------------------");
+                    System.out.println("Escriba la cantidad: ");
                     cantidad = scanner.nextDouble();
-                    System.out.println(conversion.convertir(cantidad));
+                    conversion.convertir(cantidad);
                     System.out.println(conversion);
 
                 }

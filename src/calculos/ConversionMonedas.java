@@ -31,7 +31,8 @@ public class ConversionMonedas {
                 "3) Dólar a Pesos mexicanos \n"+
                 "4) Pesos mexicanos a Dólar \n"+
                 "5) Yen a Pesos mexicanos \n"+
-                "6) Pesos mexicanos a Yen"
+                "6) Pesos mexicanos a Yen \n"+
+                "7) Salir"
                 ;
     }
 
@@ -111,6 +112,10 @@ public class ConversionMonedas {
 
     private void getConversorMonedas(ConversionMonedasExAPI conversor) {
         this.otraMoneda.setCantidad(Double.parseDouble(conversor.conversion_rate()));
+    }
+
+    public String conversionTitle(){
+        return "Conversión: " + moneda.getCodigoNombre() + " A " + otraMoneda.getCodigoNombre();
     }
 
     @Override
