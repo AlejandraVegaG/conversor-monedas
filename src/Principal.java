@@ -1,38 +1,60 @@
+import calculos.ConversionMonedas;
 import com.google.gson.Gson;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.net.URI;
+import java.net.URLEncoder;
 import java.util.InputMismatchException;
 import java.util.Properties;
 import java.util.Scanner;
 
 public class Principal {
     public static void main(String[] args){
-
-        Gson gson = new Gson();
-        Properties props = new Properties();
-        try {
-            props.load(new FileInputStream("config.properties"));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        String apiKey = props.getProperty("API_KEY");
+        int menu_op = 0;
         Scanner scanner = new Scanner(System.in);
 
-        int menu_op = 0;
-        do{
+        //EUR TO MXN 1euro = 21.1853
+        //base_code:"EUR"
+        //"target_code":"MXN",
+        // "conversion_rate":21.1853
+        double cantidad = 0.0;
+
+        while(menu_op != 7){
             try {
+                ConversionMonedas conversion = new ConversionMonedas();
+                System.out.println(conversion.getMenu());
+                conversion.getMenu();
+                System.out.println("¡Bienvenido al conversor!");
                 System.out.println("Escribe: ");
                 menu_op = scanner.nextInt();
-            }catch (InputMismatchException nfe){//InputMismatchException
+                if(menu_op<7) {
+                    conversion.setConversión(menu_op);
+                    //TODO: CAMBIAR PARAQUE INGRESE USUARIO
+                    cantidad = scanner.nextDouble();
+                    System.out.println(conversion.convertir(cantidad));
+                    System.out.println(conversion);
+
+                }
+
+            }
+            catch (InputMismatchException nfe){//InputMismatchException
                 System.out.println("Uys! Solo tenemos las siguientes opciones");
                 scanner.nextLine(); // Limpia la entrada basura
                 continue; //  pasa a la siguiente iteración
             }
-        }while (menu_op != 7);
+            catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            catch (InterruptedException e) {
+                System.out.println("Ha ocurrido un error inesperado: Se interrumpió el proceso.");
+                System.out.println(e.getMessage());
+            }
+        }
 
-        System.out.println(apiKey);
         System.out.println("Muchas gracias por usar el conversor.\n¡Excelente día!");
 
     }
